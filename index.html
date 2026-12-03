@@ -381,6 +381,7 @@
         <label for="wName">Your Name</label>
         <input type="text" id="wName" name="name" placeholder="e.g. Sarah Thompson" required />
         <label for="wMsg">Your Message</label>
+        <input type="text" id="wHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
         <textarea id="wMsg" name="message" placeholder="Share a blessing or a wish for the couple..." required></textarea>
         <button type="submit" class="btn-send" id="wSendBtn">Send Blessing ✦</button>
       </form>
@@ -407,8 +408,9 @@
       <div class="wish-alert wish-alert-error" id="rsvpErrorAlert" data-occ-s="29"></div>
       <label for="rsvpName">Your Name</label>
       <input type="text" id="rsvpName" placeholder="Your full name" required />
-      <label for="rsvpEmail">Your Email <span data-occ-s="31">(optional)</span></label>
-      <input type="email" id="rsvpEmail" placeholder="you@example.com" />
+      <label for="rsvpPhone">Phone <span data-occ-s="31">(optional)</span></label>
+      <input type="tel" id="rsvpPhone" placeholder="e.g. 98765 43210" autocomplete="tel" />
+      <input type="text" id="rsvpHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
       <div class="rsvp-attend-row">
         <label class="rsvp-attend-option">
           <input type="radio" name="rsvpAttend" value="yes" checked>

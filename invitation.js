@@ -4,11 +4,17 @@
    ============================================================ */
 const WEDDING = {
   date:"2026-12-20T12:15:00+05:30",
-  // Google Apps Script Web App URL for wishes (sheet columns: Timestamp | Name | Message | Show)
-  sheetUrl:"",
-  // Google Apps Script Web App URL for RSVPs (columns: Timestamp | Name | Email | Attending | Guests)
-  rsvpUrl:""
+  // Google Apps Script Web App URL (one URL for both wishes and RSVPs, same as other OCCAZORA sites)
+  // Sheet tabs: RSVP (Timestamp | Name | Attending | Guests | Phone) · Wishes (Timestamp | Name | Message | Show)
+  sheetUrl:"https://script.google.com/macros/s/AKfycbzSCOWdXhCxrHfCKzU_NBCN_LJUiOJ9FejxiVDZKOixLP-Qkcio8yih3yu1gOdovMnzSg/exec"
 };
+function sheetOnline(){return /^https:\/\//.test((WEDDING.sheetUrl||'').trim());}
+function sheetPost(data){
+  return fetch(WEDDING.sheetUrl.trim(),{method:'POST',body:JSON.stringify(data)})
+    .then(function(r){return r.json();})
+    .then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'Not saved');return j;});
+}
+var SHEET_OFFLINE='Wishes and RSVPs aren’t connected to the Google Sheet yet. Please try again later.';
 
 /* ============================================================
    LOADER — stays up until "View Invitation" is tapped
@@ -333,10 +339,10 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show');});
 function escHtml(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function wishCard(w){return '<div class="wish"><p class="msg">"'+escHtml(w.message)+'"</p><p class="who">— <b>'+escHtml(w.name)+'</b></p></div>';}
 function loadWishes(){
-  if(!WEDDING.sheetUrl) return;
-  fetch(WEDDING.sheetUrl).then(r=>r.json()).then(d=>{
-    const rows=(Array.isArray(d)?d:(d.wishes||d.data||[])).map(r=>({name:r.name??r.Name,message:r.message??r.Message,show:r.show??r.Show}))
-      .filter(r=>r.name&&r.message&&r.show!==false&&String(r.show).toUpperCase()!=='FALSE').reverse();
+  if(!sheetOnline()) return;
+  var u=WEDDING.sheetUrl.trim();
+  fetch(u+(u.indexOf('?')>-1?'&':'?')+'action=wishes').then(r=>r.json()).then(d=>{
+    const rows=((d&&d.wishes)||[]).filter(r=>r&&r.name&&r.message);
     if(rows.length) document.getElementById('wishWall').innerHTML=rows.map(wishCard).join('');
   }).catch(()=>{});
 }
@@ -353,10 +359,9 @@ document.getElementById('wishForm').addEventListener('submit',function(e){
     wall.insertAdjacentHTML('afterbegin',wishCard({name,message}));
     ok.textContent='Thank you! Your blessing has been sent to Sneha & Vaishnav.'; ok.style.display='block'; form.reset();
   };
-  if(!WEDDING.sheetUrl){ done(); return; }
+  if(!sheetOnline()){ bad.textContent=SHEET_OFFLINE; bad.style.display='block'; return; }
   btn.disabled=true;
-  const fd=new FormData(); fd.append('name',name); fd.append('message',message);
-  fetch(WEDDING.sheetUrl,{method:'POST',mode:'no-cors',body:fd})
+  sheetPost({type:'wish',name:name,message:message,website:document.getElementById('wHp').value})
     .then(done)
     .catch(()=>{bad.textContent='Could not send your wish just now. Please try again.'; bad.style.display='block';})
     .finally(()=>{btn.disabled=false;});
@@ -460,17 +465,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.get
     e.preventDefault();
     var ok=document.getElementById('rsvpSuccessAlert'), bad=document.getElementById('rsvpErrorAlert'), btn=document.getElementById('rsvpSendBtn');
     ok.style.display=bad.style.display='none';
-    var data={name:document.getElementById('rsvpName').value.trim(),email:document.getElementById('rsvpEmail').value.trim(),
-      attending:attending()?'Yes':'No',guests:document.getElementById('rsvpGuests').value};
+    var yes=attending();
+    var data={type:'rsvp',name:document.getElementById('rsvpName').value.trim(),attending:yes?'Yes':'No',
+      guests:yes?Math.max(1,parseInt(document.getElementById('rsvpGuests').value,10)||1):0,
+      phone:document.getElementById('rsvpPhone').value.trim(),website:document.getElementById('rsvpHp').value};
     if(!data.name) return;
     var done=function(){
       ok.textContent=data.attending==='Yes'?'Thank you, '+data.name+'! We can’t wait to celebrate with you.':'Thank you for letting us know, '+data.name+'. You’ll be missed!';
       ok.style.display='block'; form.reset(); sync();
     };
-    if(!WEDDING.rsvpUrl){ done(); return; }
+    if(!sheetOnline()){ bad.textContent=SHEET_OFFLINE; bad.style.display='block'; return; }
     btn.disabled=true;
-    var fd=new FormData(); Object.keys(data).forEach(function(k){fd.append(k,data[k]);});
-    fetch(WEDDING.rsvpUrl,{method:'POST',mode:'no-cors',body:fd})
+    sheetPost(data)
       .then(done)
       .catch(function(){bad.textContent='Could not send your RSVP just now. Please try again.'; bad.style.display='block';})
       .finally(function(){btn.disabled=false;});

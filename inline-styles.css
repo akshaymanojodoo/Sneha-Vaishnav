@@ -96,3 +96,4 @@ img{max-width:100%;height:auto}
   #nav .links{gap:clamp(8px,calc(2.4vw - 14px),20px)}
   #nav .links a{font-size:.64rem;letter-spacing:.1em;white-space:nowrap}
 }
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
