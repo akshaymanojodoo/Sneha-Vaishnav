@@ -385,9 +385,17 @@
         <textarea id="wMsg" name="message" placeholder="Share a blessing or a wish for the couple..." required></textarea>
         <button type="submit" class="btn-send" id="wSendBtn">Send Blessing ✦</button>
       </form>
-      <div class="wish-wall reveal d2" id="wishWall">
-                <div class="wish"><p class="msg">"Wishing you a lifetime of love, laughter, and happiness together. So happy for you both!"</p><p class="who">— <b>Be the first to write in ✦</b></p></div>
-              </div>
+      <div class="wish-col reveal d2">
+        <div class="wish-wall" id="wishWall">
+          <div class="wish"><p class="msg">"Wishing you a lifetime of love, laughter, and happiness together. So happy for you both!"</p><p class="who">— <b>Be the first to write in ✦</b></p></div>
+        </div>
+        <div class="wish-ctrl" id="wishCtrl" hidden>
+          <button type="button" class="wc-btn" id="wPrev" aria-label="Previous wish">‹</button>
+          <span class="wc-count" id="wCount" aria-live="polite"></span>
+          <button type="button" class="wc-btn" id="wNext" aria-label="Next wish">›</button>
+        </div>
+        <button type="button" class="wish-all" id="wAll" hidden></button>
+      </div>
     </div>
   </div>
 </section>
@@ -462,6 +470,15 @@
   </div>
   <p class="fcopy">&copy; 2026 <a href="https://occazora.in/">OCCAZORA</a>.</p>
 </footer>
+
+<!-- All wishes -->
+<div id="wishSheet" class="wish-sheet" aria-hidden="true">
+  <div class="ws-panel" role="dialog" aria-label="All wishes">
+    <button type="button" class="share-x" id="wsClose" aria-label="Close">×</button>
+    <h3 class="ws-title" id="wsTitle">All Wishes</h3>
+    <div class="ws-list" id="wsList"></div>
+  </div>
+</div>
 
 <!-- Photo share sheet -->
 <div id="shareSheet" class="share-sheet" aria-hidden="true">

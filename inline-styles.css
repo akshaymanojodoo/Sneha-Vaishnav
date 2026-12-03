@@ -97,3 +97,21 @@ img{max-width:100%;height:auto}
   #nav .links a{font-size:.64rem;letter-spacing:.1em;white-space:nowrap}
 }
 .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+/* Wishes: arrows, counter, view-all */
+.wish-col{min-width:0}
+@media (min-width:861px){.wish-wall .wish{flex:0 0 calc(50% - 7px)}}
+.wish-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.wish-ctrl[hidden],.wish-all[hidden]{display:none}
+.wc-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-line);background:rgba(255,255,255,.75);color:var(--plum);font-size:1.6rem;line-height:1;cursor:pointer;transition:background .25s,transform .25s}
+.wc-btn:hover{background:#fff;transform:translateY(-2px)}
+.wc-count{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.18em;color:var(--lav-700);min-width:64px;text-align:center}
+.wish-all{display:block;margin:14px auto 0;background:none;border:0;border-bottom:1px solid var(--gold-line);padding:4px 2px;font:600 .68rem var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--plum);cursor:pointer}
+.wish-sheet{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,28,21,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.wish-sheet.show{opacity:1;pointer-events:auto}
+.ws-panel{position:relative;width:min(560px,100%);max-height:86svh;display:flex;flex-direction:column;background:var(--cream);border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .35s}
+.wish-sheet.show .ws-panel{transform:none}
+@media (min-width:600px){.wish-sheet{align-items:center}.ws-panel{border-radius:20px}}
+.ws-title{font-family:var(--font-display);font-weight:500;font-size:1.5rem;color:var(--plum);text-align:center;margin:0 0 14px}
+.ws-list{overflow-y:auto;display:block;padding:2px 4px 4px;overscroll-behavior:contain;min-height:0}
+.ws-list .wish{max-height:none;overflow:visible;flex:none;animation:none;margin:0 0 12px}
+body.ws-open{overflow:hidden}

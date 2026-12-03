@@ -71,24 +71,52 @@ const io=new IntersectionObserver((entries)=>{
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ============================================================
-   WISHES AUTO-PLAY
+   WISHES — auto-play row with arrows, counter and "View all"
    ============================================================ */
 const wishesWall=document.getElementById('wishWall');
+var WISH_ALL=[];          // real wishes (newest first)
+var wishUi={refresh:function(){}};
 if(wishesWall){
-  let autoScrollId;
-  const startAutoScroll=()=>{
-    if(autoScrollId) return;
-    autoScrollId=setInterval(()=>{
-      if(wishesWall.scrollLeft + wishesWall.clientWidth >= wishesWall.scrollWidth - 20){
-        wishesWall.scrollTo({left:0,behavior:'smooth'});
-      } else {
-        wishesWall.scrollBy({left:320,behavior:'smooth'});
-      }
-    },3600);
-  };
+  const prev=document.getElementById('wPrev'), next=document.getElementById('wNext'), count=document.getElementById('wCount');
+  const ctrl=document.getElementById('wishCtrl'), allBtn=document.getElementById('wAll');
+  const sheet=document.getElementById('wishSheet'), list=document.getElementById('wsList');
+  const step=()=>{const c=wishesWall.querySelector('.wish');return c?c.getBoundingClientRect().width+14:320;};
+  const cards=()=>wishesWall.querySelectorAll('.wish').length;
+  const perView=()=>Math.max(1,Math.round(wishesWall.clientWidth/step()));
+  const atEnd=()=>wishesWall.scrollLeft+wishesWall.clientWidth>=wishesWall.scrollWidth-20;
+  function update(){
+    const n=WISH_ALL.length, first=Math.round(wishesWall.scrollLeft/step())+1, last=Math.min(n,first+perView()-1);
+    ctrl.hidden=n<=perView();
+    count.textContent=n? (last>first? first+'–'+last : first)+' / '+n : '';
+    allBtn.hidden=n<3; allBtn.textContent='View all '+n+' wishes';
+  }
+  function go(dir){
+    if(dir>0&&atEnd()) wishesWall.scrollTo({left:0,behavior:'smooth'});
+    else if(dir<0&&wishesWall.scrollLeft<10) wishesWall.scrollTo({left:wishesWall.scrollWidth,behavior:'smooth'});
+    else wishesWall.scrollBy({left:dir*step(),behavior:'smooth'});
+  }
+  let autoScrollId, pauseUntil=0;
+  const startAutoScroll=()=>{ if(autoScrollId) return; autoScrollId=setInterval(()=>{ if(Date.now()>pauseUntil&&cards()>perView()) go(1); },4200); };
   const stopAutoScroll=()=>{ if(autoScrollId){clearInterval(autoScrollId); autoScrollId=null;} };
+  const userMoved=()=>{pauseUntil=Date.now()+12000;};
+  prev.addEventListener('click',()=>{userMoved();go(-1);});
+  next.addEventListener('click',()=>{userMoved();go(1);});
   wishesWall.addEventListener('mouseenter',stopAutoScroll);
   wishesWall.addEventListener('mouseleave',startAutoScroll);
+  wishesWall.addEventListener('touchstart',userMoved,{passive:true});
+  let t; wishesWall.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(update,80);},{passive:true});
+  window.addEventListener('resize',update);
+  function openAll(){
+    list.innerHTML=WISH_ALL.map(wishCard).join('');
+    document.getElementById('wsTitle').textContent='All Wishes ('+WISH_ALL.length+')';
+    sheet.classList.add('show'); sheet.setAttribute('aria-hidden','false'); document.body.classList.add('ws-open'); list.scrollTop=0;
+  }
+  function closeAll(){sheet.classList.remove('show'); sheet.setAttribute('aria-hidden','true'); document.body.classList.remove('ws-open');}
+  allBtn.addEventListener('click',openAll);
+  document.getElementById('wsClose').addEventListener('click',closeAll);
+  sheet.addEventListener('click',e=>{if(e.target===sheet)closeAll();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+  wishUi.refresh=function(){ if(WISH_ALL.length) wishesWall.innerHTML=WISH_ALL.map(wishCard).join(''); wishesWall.scrollLeft=0; update(); };
   startAutoScroll();
 }
 
@@ -343,7 +371,7 @@ function loadWishes(){
   var u=WEDDING.sheetUrl.trim();
   fetch(u+(u.indexOf('?')>-1?'&':'?')+'action=wishes').then(r=>r.json()).then(d=>{
     const rows=((d&&d.wishes)||[]).filter(r=>r&&r.name&&r.message);
-    if(rows.length) document.getElementById('wishWall').innerHTML=rows.map(wishCard).join('');
+    WISH_ALL=rows; wishUi.refresh();
   }).catch(()=>{});
 }
 loadWishes();
@@ -354,9 +382,7 @@ document.getElementById('wishForm').addEventListener('submit',function(e){
   ok.style.display=bad.style.display='none';
   if(!name||!message) return;
   const done=()=>{
-    const wall=document.getElementById('wishWall');
-    if(wall.querySelector('.wish .who b')&&/Be the first/.test(wall.textContent)) wall.innerHTML='';
-    wall.insertAdjacentHTML('afterbegin',wishCard({name,message}));
+    WISH_ALL.unshift({name:name,message:message}); wishUi.refresh();
     ok.textContent='Thank you! Your blessing has been sent to Sneha & Vaishnav.'; ok.style.display='block'; form.reset();
   };
   if(!sheetOnline()){ bad.textContent=SHEET_OFFLINE; bad.style.display='block'; return; }
