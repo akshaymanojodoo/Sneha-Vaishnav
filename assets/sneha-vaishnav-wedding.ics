@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OCCAZORA//Sneha & Vaishnav//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sneha-vaishnav-wedding-20261220@occazora.in
+DTSTAMP:20261203T000000Z
+DTSTART:20261220T064500Z
+DTEND:20261220T073000Z
+SUMMARY:Wedding of Sneha & Vaishnav
+DESCRIPTION:Sneha Mohanan & Vaishnav Vijayan — wedding ceremony\, 12.15 PM to 1.00 PM.
+LOCATION:Ashoka Auditorium\, Puthiyatheru\, Kannur\, Kerala
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sneha & Vaishnav's wedding is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
