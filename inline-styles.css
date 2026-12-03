@@ -1,0 +1,98 @@
+/* converted from inline style attributes (CSP) */
+[data-occ-s="1"][data-occ-s="1"][data-occ-s="1"]{animation-delay:.5s}
+[data-occ-s="2"][data-occ-s="2"][data-occ-s="2"]{animation-delay:.9s}
+[data-occ-s="3"][data-occ-s="3"][data-occ-s="3"]{animation-delay:1.6s}
+[data-occ-s="4"][data-occ-s="4"][data-occ-s="4"]{animation-delay:2s}
+[data-occ-s="5"][data-occ-s="5"][data-occ-s="5"]{animation-delay:2.1s}
+[data-occ-s="6"][data-occ-s="6"][data-occ-s="6"]{animation-delay:1.9s}
+[data-occ-s="7"][data-occ-s="7"][data-occ-s="7"]{animation-delay:.2s}
+[data-occ-s="8"][data-occ-s="8"][data-occ-s="8"]{animation-delay:.4s}
+[data-occ-s="9"][data-occ-s="9"][data-occ-s="9"]{animation-delay:.6s}
+[data-occ-s="10"][data-occ-s="10"][data-occ-s="10"]{animation-delay:.8s}
+[data-occ-s="11"][data-occ-s="11"][data-occ-s="11"]{animation-delay:1s}
+[data-occ-s="12"][data-occ-s="12"][data-occ-s="12"]{animation-delay:1.15s}
+[data-occ-s="13"][data-occ-s="13"][data-occ-s="13"]{animation-delay:1.35s}
+[data-occ-s="14"][data-occ-s="14"][data-occ-s="14"]{animation-delay:1.5s}
+[data-occ-s="15"][data-occ-s="15"][data-occ-s="15"]{order:3}
+[data-occ-s="16"][data-occ-s="16"][data-occ-s="16"]{order:2}
+[data-occ-s="17"][data-occ-s="17"][data-occ-s="17"]{order:1}
+[data-occ-s="18"][data-occ-s="18"][data-occ-s="18"]{--swatch: #ba1212}
+[data-occ-s="19"][data-occ-s="19"][data-occ-s="19"]{--swatch: #0d0d0d}
+[data-occ-s="20"][data-occ-s="20"][data-occ-s="20"]{--swatch: #1d4d8c}
+[data-occ-s="21"][data-occ-s="21"][data-occ-s="21"]{--swatch: #90a9cb}
+[data-occ-s="22"][data-occ-s="22"][data-occ-s="22"]{--swatch: #0e3162}
+[data-occ-s="23"][data-occ-s="23"][data-occ-s="23"]{--swatch: #2f3032}
+[data-occ-s="29"][data-occ-s="29"][data-occ-s="29"]{display:none}
+[data-occ-s="30"][data-occ-s="30"][data-occ-s="30"]{max-width:480px;margin:0 auto}
+[data-occ-s="31"][data-occ-s="31"][data-occ-s="31"]{text-transform:none;letter-spacing:0;opacity:.7}
+[data-occ-s="32"][data-occ-s="32"][data-occ-s="32"]{margin:14px auto}
+[data-occ-s="33"][data-occ-s="33"][data-occ-s="33"]{color:var(--gold-1)}
+[data-occ-s="34"][data-occ-s="34"][data-occ-s="34"]{position:absolute}
+[data-occ-s="35"][data-occ-s="35"][data-occ-s="35"]{background:linear-gradient(150deg,#b3cfbd,#1d5240)}
+[data-occ-s="24"][data-occ-s="24"][data-occ-s="24"]{background-size:cover;background-position:center 30%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-1-Dx1s8N-o.jpeg')}
+[data-occ-s="25"][data-occ-s="25"][data-occ-s="25"]{background-size:cover;background-position:center 30%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-2-D2wGVAvQ.jpeg')}
+[data-occ-s="26"][data-occ-s="26"][data-occ-s="26"]{background-size:cover;background-position:center 30%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-4-D4XgOhOb.jpeg')}
+[data-occ-s="27"][data-occ-s="27"][data-occ-s="27"]{background-size:cover;background-position:center 66%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-watercolor-DjS7rYMm.jpeg')}
+[data-occ-s="28"][data-occ-s="28"][data-occ-s="28"]{background-size:cover;background-position:center 30%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-3-C_G2MONl.jpeg')}
+[data-occ-s="36"][data-occ-s="36"][data-occ-s="36"]{background-size:cover;background-position:center 30%;background-image:url('https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-rings-CTyCLjxq.jpeg')}
+/* Sneha & Vaishnav: real photo in the wedding card */
+.event-img .event-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.event-meta .row a{color:inherit}
+/* --- Sneha & Vaishnav additions --- */
+/* Couple photo: whole photo on wide screens over a blurred copy, full-bleed on phones */
+#photo-hero .ph-backdrop{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) saturate(1.1) brightness(.9);transform:scale(1.05)}
+@media (min-aspect-ratio:4/5){#photo-hero .ph-slide{object-fit:contain;object-position:center}}
+@media (max-aspect-ratio:4/5){#photo-hero .ph-backdrop{display:none}}
+img{max-width:100%;height:auto}
+.inv-back--card img{width:100%;height:100%;object-fit:contain;background:#fff}
+.lb-inner img{max-width:100%;max-height:100%}
+/* Gallery share button */
+.g-share{position:absolute;right:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(246,230,184,.7);background:rgba(15,58,46,.72);color:var(--gold-3);font:600 .62rem/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .25s,background .25s}
+.g-share svg{width:15px;height:15px}
+.g-share:hover{background:var(--plum);transform:translateY(-2px)}
+@media (max-width:480px){.g-share span{display:none}.g-share{padding:0;width:38px;justify-content:center}}
+/* Share sheet */
+.share-sheet{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,28,21,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.share-sheet.show{opacity:1;pointer-events:auto}
+.share-panel{position:relative;width:min(440px,100%);max-height:92svh;overflow:auto;background:var(--cream);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;transform:translateY(30px);transition:transform .35s}
+.share-sheet.show .share-panel{transform:none}
+@media (min-width:600px){.share-sheet{align-items:center}.share-panel{border-radius:20px}}
+.share-x{position:absolute;top:8px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;color:var(--plum);cursor:pointer}
+.share-preview{width:120px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold-line);margin:6px auto 10px;display:block}
+.share-title{font-family:var(--font-display);font-size:1.4rem;color:var(--plum);margin:0 0 14px}
+.share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.share-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid rgba(203,168,90,.4);border-radius:14px;background:#fff;color:var(--plum);font:600 .62rem/1.2 var(--font-sans);letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.share-opt .ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--gold-3);font-size:.8rem}
+.share-opt:hover{border-color:var(--gold-1)}
+.share-note{font-family:var(--font-serif);font-style:italic;font-size:.95rem;color:var(--lav-700);margin:14px 4px 0}
+.event-actions{display:flex;flex-wrap:wrap;gap:10px}
+.event-actions .btn-map{margin:0}
+#rsvpForm .wish-alert{text-align:center}
+/* Personalised guest name */
+.loader-guest{font-family:var(--font-script);font-style:italic;font-size:clamp(1.9rem,6vw,2.8rem);color:var(--plum);margin-top:10px;opacity:0;animation:loaderRise .6s ease .9s forwards}
+.hero-dear{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--gold-3);margin:0 0 2px}
+/* Calendar & Share */
+#share .cs-lead{text-align:center;max-width:520px;margin-left:auto!important;margin-right:auto!important;font-family:var(--font-serif);font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--lav-700);margin:6px 0 0}
+.cs-card{max-width:700px;margin:0 auto;text-align:center;background:rgba(255,255,255,.78);border:1px solid rgba(203,168,90,.4);border-radius:22px;padding:clamp(26px,5vw,44px);box-shadow:0 20px 50px var(--shadow-lav)}
+.cs-h{font-family:var(--font-display);font-weight:500;font-size:clamp(1.35rem,3vw,1.7rem);color:var(--plum);margin:0 0 18px}
+.cs-p{font-family:var(--font-serif);font-size:1.05rem;color:var(--lav-700);margin:-6px 0 18px}
+.cs-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cs-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--plum);background:transparent;color:var(--plum);font:600 .74rem/1 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.cs-btn svg{width:18px;height:18px;flex:none}
+.cs-btn:hover{transform:translateY(-2px)}
+.cs-solid{background:linear-gradient(135deg,#1d5240,#0f3a2e);border-color:#0f3a2e;color:var(--gold-3)}
+.cs-gold{background:var(--grad-gold);background-size:200% auto;border-color:var(--gold-1);color:var(--plum)}
+.cs-rule{height:1px;margin:30px 0;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
+.cs-label{display:block;text-align:left;font:500 .66rem var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lav-600);margin:0 0 8px}
+.cs-input{width:100%;font:1.05rem var(--font-serif);color:var(--ink);background:#fff;border:1px solid rgba(203,168,90,.45);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.cs-input:focus{outline:none;border-color:var(--gold-1);box-shadow:0 0 0 3px rgba(231,199,120,.3)}
+.cs-apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.cs-app{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 6px;border-radius:12px;border:1px solid rgba(203,168,90,.45);background:#fff;color:var(--plum);font:600 .62rem/1.1 var(--font-sans);letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.cs-app:hover{border-color:var(--gold-1);background:var(--lav-050)}
+@media (max-width:560px){.cs-apps{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-btn{width:100%;justify-content:center}}
+.cs-note{min-height:1.3em;margin:14px 0 0;font-family:var(--font-serif);font-style:italic;color:var(--lav-600)}
+/* Menu has 8 links: keep it on one line on laptop screens */
+@media(min-width:1025px) and (max-width:1480px){
+  #nav .links{gap:clamp(8px,calc(2.4vw - 14px),20px)}
+  #nav .links a{font-size:.64rem;letter-spacing:.1em;white-space:nowrap}
+}

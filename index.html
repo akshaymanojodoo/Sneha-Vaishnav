@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<!-- Light theme: ask phones in dark mode not to repaint it (Chrome / Safari honour this) -->
+<meta name="color-scheme" content="light only">
+<!-- Samsung Internet repaints it anyway, which turns the gold gradient text dark: flag it so the gold words use solid gold there -->
+<script src="inline-1.js"></script>
+<title>Sneha &amp; Vaishnav Wedding Invitation</title>
+<meta name="description" content="Together with our families, we joyfully invite you to celebrate the wedding of Sneha &amp; Vaishnav on 20 December 2026 at Ashoka Auditorium, Puthiyatheru, Kannur." />
+<meta property="og:title" content="Sneha &amp; Vaishnav Wedding Invitation" />
+<meta property="og:description" content="Together with our families, we joyfully invite you to celebrate the wedding of Sneha &amp; Vaishnav on 20 December 2026 at Ashoka Auditorium, Puthiyatheru, Kannur." />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="OCCAZORA" />
+
+<meta property="og:image" content="./assets/og-thumb.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sneha &amp; Vaishnav Wedding Invitation" />
+<meta name="twitter:description" content="Together with our families, we joyfully invite you to celebrate the wedding of Sneha &amp; Vaishnav on 20 December 2026 at Ashoka Auditorium, Puthiyatheru, Kannur." />
+<meta name="twitter:image" content="./assets/og-thumb.jpg" />
+
+
+
+<script src="inline-2.js"></script>
+
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="inline-styles.css">
+</head>
+<body class="locked">
+<button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l8-2v13"/>
+    <circle cx="6" cy="18" r="2.5"/>
+    <circle cx="14" cy="16" r="2.5"/>
+  </svg>
+</button>
+<audio id="bgMusic" loop preload="none">
+  <source src="./assets/background.mp3" type="audio/mpeg">
+</audio>
+
+
+
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="petals loader-petals" id="loaderPetals"></div>
+  <div class="loader-card">
+    <div class="loader-mono">
+      <span class="loader-letter groom">S</span>
+      <span class="loader-amp">&amp;</span>
+      <span class="loader-letter bride">V</span>
+    </div>
+    <div class="loader-sub">You're Invited</div>
+    <div class="loader-guest" id="loaderGuest" hidden></div>
+    <button type="button" class="loader-btn" id="viewInvitationBtn"><span>View Invitation</span></button>
+  </div>
+</div>
+
+<!-- ============ PETALS ============ -->
+<div class="petals" id="petals"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a href="#hero" class="brand">Sneha &amp; Vaishnav</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="links" id="navLinks">
+    <div class="nav-menu-mono" aria-hidden="true">S<span>&amp;</span>V</div>
+    <a href="#save">Save the Date</a>
+    <a href="#couple">The Couple</a>
+        <a href="#event">When &amp; Where</a>
+            <a href="#gallery">Gallery</a>
+        <a href="#invite">Invitation</a>
+        <a href="#share">Share</a>
+            <a href="#wishes">Wishes</a>
+            <a href="#rsvp">RSVP</a>
+      </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+
+  <!-- sweeping light rays -->
+  <div class="hero-rays"><span></span><span></span><span></span><span></span></div>
+
+  <!-- animated botanical corners -->
+  <svg class="hero-corner tl" viewBox="0 0 200 200" aria-hidden="true">
+    <path class="stem" d="M6 6 C 60 30, 90 70, 96 140"/>
+    <path class="stem" d="M6 6 C 40 40, 60 60, 60 96" data-occ-s="1"/>
+    <path class="stem" d="M96 140 C 120 120, 150 118, 176 128" data-occ-s="2"/>
+    <ellipse class="leaf" cx="52" cy="52" rx="15" ry="7" transform="rotate(38 52 52)" data-occ-s="3"/>
+    <ellipse class="leaf" cx="150" cy="126" rx="16" ry="7" transform="rotate(-14 150 126)" data-occ-s="4"/>
+    <g data-occ-s="5" class="bud"><circle cx="96" cy="140" r="5"/><circle cx="88" cy="150" r="4"/><circle cx="104" cy="150" r="4"/><circle cx="96" cy="158" r="4"/></g>
+    <g data-occ-s="6" class="bud"><circle cx="60" cy="96" r="4.5"/><circle cx="53" cy="104" r="3.6"/><circle cx="67" cy="104" r="3.6"/></g>
+  </svg>
+  <svg class="hero-corner br" viewBox="0 0 200 200" aria-hidden="true">
+    <path class="stem" d="M6 6 C 60 30, 90 70, 96 140"/>
+    <path class="stem" d="M6 6 C 40 40, 60 60, 60 96" data-occ-s="1"/>
+    <path class="stem" d="M96 140 C 120 120, 150 118, 176 128" data-occ-s="2"/>
+    <ellipse class="leaf" cx="52" cy="52" rx="15" ry="7" transform="rotate(38 52 52)" data-occ-s="3"/>
+    <ellipse class="leaf" cx="150" cy="126" rx="16" ry="7" transform="rotate(-14 150 126)" data-occ-s="4"/>
+    <g data-occ-s="5" class="bud"><circle cx="96" cy="140" r="5"/><circle cx="88" cy="150" r="4"/><circle cx="104" cy="150" r="4"/><circle cx="96" cy="158" r="4"/></g>
+    <g data-occ-s="6" class="bud"><circle cx="60" cy="96" r="4.5"/><circle cx="53" cy="104" r="3.6"/><circle cx="67" cy="104" r="3.6"/></g>
+  </svg>
+
+  <div class="hero-vignette"></div>
+
+  <div class="hero-inner">
+    <div class="hero-frame">
+      <span class="frame-corner tl"><svg viewBox="0 0 40 40"><path d="M2 20 L2 2 L20 2"/></svg></span>
+      <span class="frame-corner tr"><svg viewBox="0 0 40 40"><path d="M2 20 L2 2 L20 2"/></svg></span>
+      <span class="frame-corner bl"><svg viewBox="0 0 40 40"><path d="M2 20 L2 2 L20 2"/></svg></span>
+      <span class="frame-corner br"><svg viewBox="0 0 40 40"><path d="M2 20 L2 2 L20 2"/></svg></span>
+
+      <!-- monogram crest -->
+      <div class="hero-crest rise" data-occ-s="7">
+        <svg class="ring-dash" viewBox="0 0 96 96"><circle cx="48" cy="48" r="45"/></svg>
+        <div class="mono">S&amp;V</div>
+      </div>
+
+      <div class="hero-verse rise" data-occ-s="8"><span class="dot"></span>Two Hearts · One Love · One Journey<span class="dot"></span></div>
+      <p class="hero-dear rise" id="heroDear" data-occ-s="9" hidden></p>
+      <p class="hero-together rise" data-occ-s="9">Together with their families</p>
+
+      <h1 class="hero-names">
+        <span class="nm rise" data-occ-s="10">Sneha</span>
+        <span class="hero-amp rise" data-occ-s="11"><span class="aline"></span><span class="amp">&amp;</span><span class="aline r"></span></span>
+        <span class="nm rise" data-occ-s="12">Vaishnav</span>
+      </h1>
+
+      <p class="hero-tag rise" data-occ-s="13">Are Getting Married</p>
+
+      <svg class="hero-flourish" viewBox="0 0 280 26" aria-hidden="true">
+        <path d="M10 13 C 60 13, 80 4, 110 13 C 128 18, 152 18, 170 13 C 200 4, 220 13, 270 13"/>
+        <circle class="fdot" cx="140" cy="13" r="3.4"/>
+      </svg>
+
+      <div class="reveal-wrap rise" data-occ-s="14">
+        <div class="reveal-panel" id="revealPanel">
+          <div class="reveal-date">
+            <span class="rd-k">Save the Date</span>
+            <span class="rd-day" id="rdDay">Sunday</span>
+            <span class="rd-date" id="rdDate">20 December 2026</span>
+          </div>
+          <div class="reveal-cover">
+            <svg class="rc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 11l0-5a3 3 0 0 1 6 0v5"/><path d="M5 11h14v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M12 15v2"/></svg>
+            <span class="rc-main">Tap to Reveal the Date</span>
+            <span class="rc-hint">↑ lift the veil ↑</span>
+          </div>
+          <div class="reveal-spark" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#save" aria-label="Scroll down to the invitation" data-occ-h0="click"><div class="mouse"></div>Scroll</a>
+</header>
+
+<!-- ============ SAVE THE DATE / COUNTDOWN / SCRATCH ============ -->
+<section id="save">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Mark Your Calendar</div>
+      <h2 class="section-title">Save the <span class="script gold-text">Date</span></h2>
+    </div>
+
+    <div class="countdown reveal d1" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lab">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lab">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lab">Minutes</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lab">Seconds</div></div>
+    </div>
+
+
+      </div>
+</section>
+
+<!-- ============ SCRATCH HERO (guests scratch to reveal the couple photo) ============ -->
+<section id="photo-hero" class="scratch-hero" aria-label="Sneha &amp; Vaishnav">
+    <img class="ph-backdrop" src="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-hero-UNOtvgPC.png" alt="" aria-hidden="true">
+    <img class="ph-slide on" src="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-hero-UNOtvgPC.png" alt="Sneha &amp; Vaishnav" >
+    <canvas id="scratchCanvas" data-cover="hero" data-brush="46" data-reveal="0.42" aria-label="Scratch to reveal the couple"></canvas>
+</section>
+
+
+<!-- ============ COUPLE ============ -->
+<section id="couple">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Meet</div>
+      <h2 class="section-title">The Happy <span class="script gold-text">Couple</span></h2>
+    </div>
+    <div class="couple-grid">
+      <div class="person reveal d1" data-occ-s="17">
+                <div class="role">The Bride</div>
+        <div class="name">Sneha Mohanan</div>
+                <p class="parents">Daughter of Mr. Mohanan K &amp; Mrs. Sajitha Mohanan<br>Souhridham Nivas, Chirakkal RS, Kannur</p>
+                      </div>
+      <div class="couple-amp" data-occ-s="16">
+        &amp;
+      </div>
+      <div class="person reveal d2" data-occ-s="15">
+                <div class="role">The Groom</div>
+        <div class="name">Vaishnav Vijayan</div>
+                <p class="parents">Son of Mr. Vijayan &amp; Mrs. Sharmila Vijayan<br>Koolipoyil House, Thiruvambady, Calicut</p>
+                      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ WHEN & WHERE ============ -->
+<section id="event">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M10.5 4.5L12 3l1.5 1.5L12 6z"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Join Our Celebration</div>
+      <h2 class="section-title">When &amp; <span class="script gold-text">Where</span></h2>
+    </div>
+
+    <!-- First event, in the order the couple added it -->
+    <div class="event-card reveal d1">
+      <div class="event-img">
+                <img class="event-photo" src="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-rings-CTyCLjxq.jpeg" alt="Sneha and Vaishnav's rings" loading="lazy">
+              </div>
+      <div class="event-body">
+        <h3>Wedding</h3>
+                <div class="venue">Ashoka Auditorium, Puthiyatheru</div>
+                <div class="event-meta">
+                    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Sunday, 20 December 2026</div>
+                              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12.15 PM to 1.00 PM</div>
+                              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kannur</div>
+                              <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Contact: <a href="tel:+919495027856">+91 94950 27856</a>, <a href="tel:+919744782045">+91 97447 82045</a></span></div>
+                  </div>
+                        <div class="event-actions">
+                        <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ashoka%20Auditorium%2C%20Puthiyatheru%2C%20Kannur" target="_blank" rel="noopener">View on Map</a>
+                        <a class="btn-map js-cal-google" target="_blank" rel="noopener">Google Calendar</a>
+                        <a class="btn-map" href="./assets/sneha-vaishnav-wedding.ics" download="Sneha-Vaishnav-Wedding.ics">Apple Calendar</a>
+                        </div>
+              </div>
+    </div>
+
+      </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Cherished Moments</div>
+      <h2 class="section-title">Our <span class="script gold-text">Gallery</span></h2>
+    </div>
+    <div class="gallery">
+      <div class="g-item tall reveal d1" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-3-C_G2MONl.jpeg">
+        <div class="g-fill" data-occ-s="28"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+      <div class="g-item  reveal d2" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-1-Dx1s8N-o.jpeg">
+        <div class="g-fill" data-occ-s="24"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+      <div class="g-item  reveal d3" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-2-D2wGVAvQ.jpeg">
+        <div class="g-fill" data-occ-s="25"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+      <div class="g-item  reveal d1" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-gallery-4-D4XgOhOb.jpeg">
+        <div class="g-fill" data-occ-s="26"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+      <div class="g-item wide reveal d2" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-watercolor-DjS7rYMm.jpeg">
+        <div class="g-fill" data-occ-s="27"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+      <div class="g-item  reveal d3" data-full="https://wedding-invitation-cyan-kappa-13.vercel.app/assets/couple-rings-CTyCLjxq.jpeg">
+        <div class="g-fill" data-occ-s="36"></div>
+        <button type="button" class="g-share" aria-label="Share this photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<!-- ============ INVITATION CARD ============ -->
+<section id="invite">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">You Are Invited</div>
+      <h2 class="section-title">The <span class="script gold-text">Invitation</span></h2>
+    </div>
+    <div class="invite-stage reveal d1">
+      <div class="invite-card" id="inviteCard">
+        <div class="inv-face inv-front">
+          <span class="inv-corner tl"></span><span class="inv-corner tr"></span>
+          <span class="inv-corner bl"></span><span class="inv-corner br"></span>
+          <span class="k">With Joy &amp; Love</span>
+          <span class="mono">S&amp;V</span>
+          <span class="k">Sneha &amp; Vaishnav Wedding Invitation</span>
+          <span class="tap">Tap to Open ✦</span>
+        </div>
+                <div class="inv-face inv-back inv-back--card">
+          <img src="./assets/invitation-card.jpg" alt="Invitation card of Sneha &amp; Vaishnav" loading="lazy">
+          <a class="card-full" href="./assets/invitation-card.jpg" target="_blank" rel="noopener" data-occ-h1="click">View Full Card</a>
+        </div>
+              </div>
+    </div>
+    <p class="invite-note">✦ Tap the card to open &amp; close ✦</p>
+  </div>
+</section>
+
+<!-- ============ CALENDAR & SHARE ============ -->
+<section id="share">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Spread the Word</div>
+      <h2 class="section-title">Calendar &amp; <span class="script gold-text">Share</span></h2>
+      <p class="cs-lead">Save the date, then send a personalised invite to someone special.</p>
+    </div>
+    <div class="cs-card reveal d1">
+      <h3 class="cs-h">Add to Calendar</h3>
+      <div class="cs-row">
+        <a class="cs-btn cs-solid js-cal-google" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Google Calendar</a>
+        <a class="cs-btn" href="./assets/sneha-vaishnav-wedding.ics" download="Sneha-Vaishnav-Wedding.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Apple / Outlook (.ics)</a>
+      </div>
+      <div class="cs-rule"></div>
+      <h3 class="cs-h">Share Invitation</h3>
+      <p class="cs-p">Tap Share to open your phone’s share menu and send the link through any app. Add a guest name to personalise it.</p>
+      <label class="cs-label" for="guestName">Guest name (optional)</label>
+      <input type="text" id="guestName" class="cs-input" placeholder="e.g. Priya Sharma" maxlength="60" autocomplete="off">
+      <div class="cs-row">
+        <button type="button" class="cs-btn cs-gold" id="csShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+        <button type="button" class="cs-btn" id="csCopy">Copy link</button>
+      </div>
+      <div class="cs-apps">
+        <a class="cs-app" id="csWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="cs-app" id="csTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="cs-app" id="csFb" target="_blank" rel="noopener">Facebook</a>
+        <a class="cs-app" id="csX" target="_blank" rel="noopener">X</a>
+        <a class="cs-app" id="csMail">Email</a>
+        <a class="cs-app" id="csSms">SMS</a>
+      </div>
+      <p class="cs-note" id="csNote" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WISHES ============ -->
+<section id="wishes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 9 9 0 0 1-4-1L3 20l1-4a8.5 8.5 0 0 1-1-4 8.38 8.38 0 0 1 8.5-8.5A8.38 8.38 0 0 1 21 11.5z"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Send Your Love</div>
+      <h2 class="section-title">Send Your <span class="script gold-text">Wishes</span></h2>
+    </div>
+    <div class="wish-layout">
+      <form class="wish-form reveal d1" id="wishForm">
+                
+        
+        <div class="wish-alert wish-alert-success" id="wSuccessAlert" data-occ-s="29"></div>
+        <div class="wish-alert wish-alert-error" id="wErrorAlert" data-occ-s="29"></div>
+        <label for="wName">Your Name</label>
+        <input type="text" id="wName" name="name" placeholder="e.g. Sarah Thompson" required />
+        <label for="wMsg">Your Message</label>
+        <textarea id="wMsg" name="message" placeholder="Share a blessing or a wish for the couple..." required></textarea>
+        <button type="submit" class="btn-send" id="wSendBtn">Send Blessing ✦</button>
+      </form>
+      <div class="wish-wall reveal d2" id="wishWall">
+                <div class="wish"><p class="msg">"Wishing you a lifetime of love, laughter, and happiness together. So happy for you both!"</p><p class="who">— <b>Be the first to write in ✦</b></p></div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section id="rsvp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="line r"></span></div>
+      <div class="eyebrow">Kindly Reply</div>
+      <h2 class="section-title">Will You <span class="script gold-text">Join Us</span></h2>
+    </div>
+    <form class="wish-form reveal d1" id="rsvpForm" data-occ-s="30">
+            
+      <div class="wish-alert wish-alert-success" id="rsvpSuccessAlert" data-occ-s="29"></div>
+      <div class="wish-alert wish-alert-error" id="rsvpErrorAlert" data-occ-s="29"></div>
+      <label for="rsvpName">Your Name</label>
+      <input type="text" id="rsvpName" placeholder="Your full name" required />
+      <label for="rsvpEmail">Your Email <span data-occ-s="31">(optional)</span></label>
+      <input type="email" id="rsvpEmail" placeholder="you@example.com" />
+      <div class="rsvp-attend-row">
+        <label class="rsvp-attend-option">
+          <input type="radio" name="rsvpAttend" value="yes" checked>
+          <span>Joyfully Accept</span>
+        </label>
+        <label class="rsvp-attend-option">
+          <input type="radio" name="rsvpAttend" value="no">
+          <span>Regretfully Decline</span>
+        </label>
+      </div>
+      <div id="rsvpGuestsWrap">
+        <label for="rsvpGuests">Number of Guests <span data-occ-s="31">(optional)</span></label>
+        <input type="number" id="rsvpGuests" min="1" max="20" placeholder="e.g. 2" />
+      </div>
+      <button type="submit" class="btn-send" id="rsvpSendBtn">Send RSVP ✦</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ BEST COMPLIMENTS ============ -->
+<section id="compliments">
+  <div class="wrap">
+    <div class="compl-card reveal">
+      <svg class="compl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+      <h2>Warm Regards</h2>
+            <div class="ornament" data-occ-s="32"><span class="line"></span><span data-occ-s="33">&#10022;</span><span class="line r"></span></div>
+      <p class="compl-desc">Mr. Mohanan K &amp; Mrs. Sajitha Mohanan<br>Souhridham Nivas, Chirakkal RS, Kannur</p>
+          </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="petals" id="petals2" data-occ-s="34"></div>
+  <div class="fmono">Sneha &amp; Vaishnav</div>
+  <div class="fnames">20 · 12 · 2026</div>
+    <div class="fdate">Ashoka Auditorium, Puthiyatheru, Kannur</div>
+    <p class="fverse">"Every love story is beautiful, but ours is our favourite."</p>
+  <div class="fhearts">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9C1.5 8.5 4 5 7.5 5 10 5 12 7 12 7s2-2 4.5-2C20 5 22.5 8.5 21 12c-2 4.5-9 9-9 9z"/></svg>
+  </div>
+  <div class="fline"></div>
+  <div class="occazora-footer">
+    <p class="fcredit">Crafted with 💖 by <a href="https://occazora.in/">Occazora</a></p>
+    <p class="occazora-invite"><em><span>Want to create your own custom wedding invitation?</span>
+      <a href="https://occazora.in/"><strong>Check out OCCAZORA</strong></a> for your personalised invitation.</em></p>
+  </div>
+  <p class="fcopy">&copy; 2026 <a href="https://occazora.in/">OCCAZORA</a>.</p>
+</footer>
+
+<!-- Photo share sheet -->
+<div id="shareSheet" class="share-sheet" aria-hidden="true">
+  <div class="share-panel" role="dialog" aria-label="Share this photo">
+    <button type="button" class="share-x" id="shareClose" aria-label="Close">×</button>
+    <img class="share-preview" id="sharePreview" alt="">
+    <p class="share-title">Share this moment</p>
+    <div class="share-grid">
+      <button type="button" class="share-opt" id="shareNative"><span class="ico">✦</span>Status / Stories</button>
+      <a class="share-opt" id="shareWa" target="_blank" rel="noopener"><span class="ico">WA</span>WhatsApp</a>
+      <a class="share-opt" id="shareFb" target="_blank" rel="noopener"><span class="ico">f</span>Facebook</a>
+      <a class="share-opt" id="shareX" target="_blank" rel="noopener"><span class="ico">X</span>X</a>
+      <a class="share-opt" id="shareDl" download><span class="ico">↓</span>Save photo</a>
+      <button type="button" class="share-opt" id="shareCopy"><span class="ico">⧉</span>Copy link</button>
+    </div>
+    <p class="share-note" id="shareNote">For an Instagram or WhatsApp story: tap <b>Status / Stories</b>, or save the photo and add it from your gallery.</p>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox"><span class="lb-close" id="lbClose">×</span>
+  <div class="lb-inner" id="lbInner" data-occ-s="35"></div>
+</div>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+
+<div id="live-pending-toast" role="status" aria-live="polite">
+    Live stream is not updated yet. Please check back closer to the event.
+</div>
+
+
+<script src="./invitation.js"></script>
+<script src="inline-handlers.js"></script>
+</body>
+</html>
