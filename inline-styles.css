@@ -115,3 +115,5 @@ img{max-width:100%;height:auto}
 .ws-list{overflow-y:auto;display:block;padding:2px 4px 4px;overscroll-behavior:contain;min-height:0}
 .ws-list .wish{max-height:none;overflow:visible;flex:none;animation:none;margin:0 0 12px}
 body.ws-open{overflow:hidden}
+/* Hero photo: keep the couple (lower part of the photo) in view when cropped on phones */
+#photo-hero .ph-slide{object-position:50% 72%}
