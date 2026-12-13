@@ -433,7 +433,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.get
   var sheet=document.getElementById('shareSheet'); if(!sheet) return;
   var current=null;
   var pageUrl=function(){return location.href.split('#')[0];};
-  var shareText='Sneha & Vaishnav are getting married · 20 December 2026 · Ashoka Auditorium, Kannur';
+  var SITE_URL='https://sneha-weds-vaishnav.occazora.in/';
+  var shareTitle='Sneha & Vaishnav - Wedding Invitation';
+  var shareText='Sneha & Vaishnav are getting married on 20 December 2026. Join us in celebrating!';
   function absUrl(u){return new URL(u,location.href).href;}
   function fileName(u){return 'Sneha-Vaishnav-'+(u.split('/').pop().split('?')[0]||'photo.jpg');}
   function getFile(u){
@@ -462,13 +464,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.get
     var note=document.getElementById('shareNote'), u=current;
     getFile(u).then(function(file){
       if(navigator.canShare && navigator.canShare({files:[file]})){
-        return navigator.share({files:[file],title:'Sneha & Vaishnav',text:shareText});
+        return navigator.share({files:[file],title:shareTitle,text:shareText+' '+SITE_URL});
       }
-      if(navigator.share) return navigator.share({title:'Sneha & Vaishnav',text:shareText,url:pageUrl()});
+      if(navigator.share) return navigator.share({title:shareTitle,text:shareText,url:SITE_URL});
       note.innerHTML='Your browser can’t open the share menu. Tap <b>Save photo</b>, then add it to your Status or Story from your gallery.';
     }).catch(function(err){
       if(err && err.name==='AbortError') return;
-      if(navigator.share) navigator.share({title:'Sneha & Vaishnav',text:shareText,url:pageUrl()}).catch(function(){});
+      if(navigator.share) navigator.share({title:shareTitle,text:shareText,url:SITE_URL}).catch(function(){});
       else note.innerHTML='Tap <b>Save photo</b>, then add it to your Status or Story from your gallery.';
     });
   });
