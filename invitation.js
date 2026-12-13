@@ -444,10 +444,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.get
   function open(u){
     current=u;
     document.getElementById('sharePreview').src=u;
-    var txt=encodeURIComponent(shareText+'\n'+pageUrl());
-    document.getElementById('shareWa').href='https://wa.me/?text='+txt;
-    document.getElementById('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(pageUrl());
-    document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+txt;
     var dl=document.getElementById('shareDl'); dl.href=u; dl.setAttribute('download',fileName(u));
     sheet.classList.add('show'); sheet.setAttribute('aria-hidden','false');
   }
@@ -475,12 +471,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.get
       if(navigator.share) navigator.share({title:'Sneha & Vaishnav',text:shareText,url:pageUrl()}).catch(function(){});
       else note.innerHTML='Tap <b>Save photo</b>, then add it to your Status or Story from your gallery.';
     });
-  });
-  document.getElementById('shareCopy').addEventListener('click',function(){
-    var note=document.getElementById('shareNote');
-    (navigator.clipboard?navigator.clipboard.writeText(pageUrl()):Promise.reject())
-      .then(function(){note.textContent='Invitation link copied ✦';})
-      .catch(function(){note.textContent=pageUrl();});
   });
 })();
 
